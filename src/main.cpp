@@ -1,35 +1,19 @@
 #include <Arduino.h>
 
-const int PWMA = 5;
-const int AIN1 = 6;
-const int AIN2 = 7;
-const int STBY = A4;
+const int RELAY = A2;
 
 void setup() {
     Serial.begin(115200);
-
-    pinMode(STBY, OUTPUT);
-    digitalWrite(STBY, LOW);
-
-    pinMode(PWMA, OUTPUT);
-    pinMode(AIN1, OUTPUT);
-    pinMode(AIN2, OUTPUT);
-
-    analogWrite(PWMA, 0);
+    digitalWrite(RELAY, HIGH);
+    pinMode(RELAY, OUTPUT);
 }
 
 void loop() {
-    digitalWrite(AIN1, HIGH);
-    digitalWrite(AIN2, LOW);
-    digitalWrite(STBY, HIGH);
-
-    analogWrite(PWMA, 150);
-    Serial.println("MOTOR RUN");
+    digitalWrite(RELAY, LOW);
+    Serial.println("RELAY LOW");
     delay(2000);
 
-    analogWrite(PWMA, 0);
-    digitalWrite(STBY, LOW);
-
-    Serial.println("MOTOR STOP");
+    digitalWrite(RELAY, HIGH);
+    Serial.println("RELAY HIGH");
     delay(2000);
 }
