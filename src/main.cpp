@@ -1,16 +1,25 @@
 #include <Arduino.h>
 
+const int SW1 = 2;
+const int SW2 = 3;
+
+const int RED_LED = 4;
+const int GREEN_LED = A3;
+
 void setup() {
-    pinMode(LED_BUILTIN, OUTPUT);
     Serial.begin(115200);
+
+    pinMode(SW1, INPUT_PULLUP);
+    pinMode(SW2, INPUT_PULLUP);
+
+    pinMode(RED_LED, OUTPUT);
+    pinMode(GREEN_LED, OUTPUT);
+
+    digitalWrite(RED_LED, LOW);
+    digitalWrite(GREEN_LED, LOW);
 }
 
 void loop() {
-    digitalWrite(LED_BUILTIN, HIGH);
-    Serial.println("WITCH'S BOX - LED ON");
-    delay(500);
-
-    digitalWrite(LED_BUILTIN, LOW);
-    Serial.println("WITCH'S BOX - LED OFF");
-    delay(500);
+    digitalWrite(RED_LED, digitalRead(SW1) == LOW);
+    digitalWrite(GREEN_LED, digitalRead(SW2) == LOW);
 }
