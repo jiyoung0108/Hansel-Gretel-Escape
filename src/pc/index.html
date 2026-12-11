@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>WITCH'S BOX</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="background"></div>
+
+    <header>
+        <div class="logo">WITCH'S BOX</div>
+
+        <div class="connection">
+            <span id="connectionStatus">연결되지 않음</span>
+            <button id="connectBtn">Arduino 연결</button>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- 게임 진행 단계 -->
+
+        <nav class="progress">
+            <div class="step" id="step1">01. 비밀 암호</div>
+            <div class="step" id="step2">02. 감시망</div>
+            <div class="step" id="step3">03. 마법진</div>
+            <div class="step" id="step4">04. 탈출</div>
+        </nav>
+
+        <!-- 시작 화면 -->
+
+        <section id="idle" class="screen active">
+
+            <div class="eyebrow">HANSEL & GRETEL</div>
+
+            <h1>WITCH'S<br>BOX</h1>
+
+            <h2>마녀의 저주받은 상자</h2>
+
+            <p>
+                깊은 숲속, 마녀의 함정에 빠진 헨젤과 그레텔.
+                <br>
+                세 개의 봉인을 해제하고 상자에서 탈출하세요.
+            </p>
+
+            <button id="startBtn" class="main-button" disabled>
+                게임 시작
+            </button>
+
+            <p class="hint">
+                Arduino를 연결한 후 시작할 수 있습니다.
+            </p>
+
+        </section>
+
+        <!-- STAGE 1 -->
+
+        <section id="stage1" class="screen">
+
+            <div class="eyebrow">STAGE 01</div>
+
+            <h2>마녀의 비밀 암호</h2>
+
+            <p>
+                마녀는 방 안의 열기와 공기 속 습기를
+                합쳐 비밀 암호를 만들었다.
+            </p>
+
+            <div class="sensor-grid">
+
+                <div class="sensor-card">
+                    <span>온도</span>
+                    <strong id="temperature">--</strong>
+                    <span>°C</span>
+                </div>
+
+                <div class="sensor-card">
+                    <span>습도</span>
+                    <strong id="humidity">--</strong>
+                    <span>%</span>
+                </div>
+
+            </div>
+
+            <div class="password">
+                <span>입력한 암호</span>
+                <div id="inputCode">00</div>
+            </div>
+
+            <p class="hint">
+                두 숫자를 더하세요.
+                100 이상이면 마지막 두 자리만 사용하세요.
+            </p>
+
+            <p>
+                가변저항을 돌려 암호를 맞춘 뒤
+                SW1을 누르세요.
+            </p>
+
+        </section>
+
+        <!-- STAGE 2 -->
+
+        <section id="stage2" class="screen">
+
+            <div class="eyebrow">STAGE 02</div>
+
+            <h2>마녀의 감시망</h2>
+
+            <p>
+                마녀의 눈을 어둠으로 가리고,
+                안전한 거리를 유지하세요.
+            </p>
+
+            <div class="sensor-grid">
+
+                <div class="sensor-card" id="lightCard">
+
+                    <span>주변 밝기</span>
+                    <strong id="lightValue">--</strong>
+                    <span id="lightCondition">
+                        450 이하
+                    </span>
+
+                </div>
+
+                <div class="sensor-card" id="distanceCard">
+
+                    <span>감지 거리</span>
+                    <strong id="distanceValue">--</strong>
+                    <span>10 ~ 15cm</span>
+
+                </div>
+
+            </div>
+
+            <div class="hold-container">
+
+                <p>감시망 해제 진행률</p>
+
+                <div class="hold-track">
+                    <div id="holdBar"></div>
+                </div>
+
+                <strong id="holdTime">0.0 / 2.0초</strong>
+
+            </div>
+
+            <p class="hint">
+                두 조건을 동시에 2초간 유지하세요.
+            </p>
+
+        </section>
+
+        <!-- STAGE 3 -->
+
+        <section id="stage3" class="screen">
+
+            <div class="eyebrow">STAGE 03</div>
+
+            <h2>저주받은 마법진</h2>
+
+            <p>
+                움직이는 마법의 빛을 정확한 순간에
+                멈춰 마지막 봉인을 해제하세요.
+            </p>
+
+            <div id="magicCircle">
+
+                <div class="magic-core">
+                    <span>MAGIC</span>
+                    <strong>SEAL</strong>
+                </div>
+
+            </div>
+
+            <p class="hint">
+                실제 NeoPixel의 목표 지점이
+                흰색으로 변하는 순간 SW1을 누르세요.
+            </p>
+
+        </section>
+
+        <!-- 탈출 성공 -->
+
+        <section id="success" class="screen">
+
+            <div class="eyebrow">ALL SEALS UNLOCKED</div>
+
+            <h1 class="success-title">ESCAPE<br>SUCCESS</h1>
+
+            <h2>탈출에 성공했습니다!</h2>
+
+            <p>
+                마녀의 세 가지 봉인이 모두 해제되었습니다.
+                <br>
+                이제 상자를 열고 자유를 되찾으세요.
+            </p>
+
+            <button id="restartBtn" class="main-button">
+                다시 시작
+            </button>
+
+        </section>
+
+        <!-- 게임 알림 -->
+
+        <div id="message" class="message">
+            Arduino 연결을 기다리는 중입니다.
+        </div>
+
+    </main>
+
+    <footer>
+
+        <span>MICROCONTROLLER APPLICATION PROJECT</span>
+
+        <button id="resetBtn" disabled>
+            게임 초기화
+        </button>
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
