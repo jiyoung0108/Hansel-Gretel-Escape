@@ -1,6 +1,6 @@
 
 // =============================================
-// WITCH'S BOX
+// WITCH'S HEART
 // Hansel & Gretel Escape Game
 // =============================================
 
@@ -13,8 +13,8 @@
 // 1. 핀 설정
 // =============================================
 
-const int SW1 = 2;
-const int SW2 = 3;
+const int SW1 = 3;
+const int SW2 = 2;
 
 const int RED_LED = 4;
 const int GREEN_LED = A3;
@@ -40,7 +40,7 @@ const int RELAY = A2;
 // 2. 게임 설정
 // =============================================
 
-const int DARK_THRESHOLD = 450;
+const int DARK_THRESHOLD = 20;
 
 const int DISTANCE_MIN = 10;
 const int DISTANCE_MAX = 15;
@@ -48,19 +48,19 @@ const int DISTANCE_MAX = 15;
 const unsigned long HOLD_TIME = 2000;
 
 const int PIXEL_COUNT = 16;
-const int ACTIVE_PIXELS = 12;
+const int ACTIVE_PIXELS = 8;
 const int TARGET_PIXEL = 0;
 
 const unsigned long PIXEL_INTERVAL = 250;
 
-const int MOTOR_PWM = 150;
+const int MOTOR_PWM = 100;
 
-const int LOCK_ANGLE = 30;
-const int OPEN_ANGLE = 120;
+const int LOCK_ANGLE = 120;
+const int OPEN_ANGLE = 30;
 
 // 반대로 작동하면 HIGH와 LOW를 서로 변경
-const int RELAY_ON = LOW;
-const int RELAY_OFF = HIGH;
+const int RELAY_ON = HIGH;
+const int RELAY_OFF = LOW;
 
 // =============================================
 // 3. 하드웨어 객체
@@ -71,7 +71,7 @@ DHT dht(DHT_PIN, DHT22);
 Adafruit_NeoPixel pixels(
     PIXEL_COUNT,
     PIXEL_PIN,
-    NEO_GRB + NEO_KHZ800
+    NEO_GRBW + NEO_KHZ800
 );
 
 Servo lockServo;
